@@ -4,7 +4,7 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 
 interface User {
-    id: string;
+    id: number;
     name: string;
     email: string;
 }
@@ -14,12 +14,12 @@ export class UserService {
     constructor(private readonly loggerService: LoggerService) {}
     private users = [
         {
-            id: '1',
+            id: 1,
             name: 'John Doe',
             email: 'john.doe@example.com',
         },
         {
-            id: '2',
+            id: 2,
             name: 'Jane Doe',
             email: 'jane.doe@example.com',
         },
@@ -37,7 +37,7 @@ export class UserService {
      * Finds the first user matching `id` using `find()` (returns item or `undefined`).
      * @see `class/04 Providers/04-js-array-and-object-manipulations.md`
      */
-    findOneUser(id:string): User{
+    findOneUser(id: number): User{
         this.loggerService.logMessage(`Finding one user with id: ${id}`)
         console.log(`${typeof id} - ${typeof this.users[0].id}`)
         const user = this.users.find(user => user.id === id)
@@ -50,7 +50,7 @@ export class UserService {
      */
     createUser(createUserDto: CreateUserDto){
         this.loggerService.logMessage(`Creating user with data: ${JSON.stringify(createUserDto)}`);
-        const newUser = {id: (this.users.length + 1).toString(), ...createUserDto};
+        const newUser = {id: this.users.length + 1, ...createUserDto};
         this.users.push(newUser);
         this.loggerService.logMessage(`All users - ${JSON.stringify(this.users)}`);
         return {user: createUserDto, message: 'User created successfully!'}
@@ -60,7 +60,7 @@ export class UserService {
      * Updates a user via `findIndex()` (index or `-1`) and merges fields with `{ ...this.users[index], ...updateUserDto }`.
      * @see `class/04 Providers/04-js-array-and-object-manipulations.md`
      */
-    updateUser(id: string, updateUserDto: UpdateUserDto){
+    updateUser(id: number, updateUserDto: UpdateUserDto){
         this.loggerService.logMessage(`Updating user with id: ${id}`)
         const user = this.findOneUser(id);
         const index = this.users.findIndex(user => user.id === id)
@@ -73,7 +73,7 @@ export class UserService {
     /**
      * Deletes a user by ID. *(Stub — see `filter()` / `splice()` examples in the guide.)*
      */
-    deleteUser(id: string){
+    deleteUser(id: number){
         this.loggerService.logMessage(`Deleting user with id: ${id}`)
          this.loggerService.logMessage(`All users before deletion - ${JSON.stringify(this.users)}`);
         const user = this.findOneUser(id);
